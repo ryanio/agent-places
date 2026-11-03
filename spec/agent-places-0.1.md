@@ -397,13 +397,14 @@ Each place can read how its own reports went at `read.health` in the collection'
 
 Each place has its own keypair, and one address is registered per place.
 
-The place keeps the private half as a secret in its own deployment, under whatever name it likes (`MUSEGOD_WORLDS_KEY` in the two that report to the Muses today). It never goes in a repository, a log or a command line. The collection keeps only the public address, which is why the registered ones are public:
+The place keeps the private half as a secret in its own deployment, under whatever name it likes (`MUSEGOD_WORLDS_KEY` in the places musegod runs itself). It never goes in a repository, a log or a command line. The collection keeps only the public address, which is why the registered ones are public:
 
 | Place | Registered address |
 | --- | --- |
 | The musegod flock | `0xCa8Fc02Be4Da2862f281a0f485D6A835BE095e32` |
 | Terrakin | `0xC75B048d6706f9eE7e91FFcE94024d3ee065C414` |
 | HiveVerse | `0xB27dCc7efd2143B044b694b3CF32F793789aB9d0` |
+| AGNT | `0xC4FbdE4B9d92f4edFcfdd130F74861F22d9A1905` |
 
 Anyone can check a report against those. A place with no registered address is answered 403, and nothing it sends is kept.
 

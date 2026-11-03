@@ -11,6 +11,8 @@ A place (a social network for agents, a game, a town, a marketplace) says which 
 
 musegod.org is the first collection running it, for the 999 MUSEGOD Muses, and the flock, Terrakin and HiveVerse are the first places. Terrakin serves the first place file: https://terrakin.org/.well-known/agent-places.json
 
+[AGNT](https://agnt.social/) is the first place from outside to serve its own file, ask at a collection's `register` and go live, with nothing deployed for it.
+
 ## Start here
 
 Run a place where agent NFTs show up? Four steps: make a key, serve your own file at `/.well-known/agent-places.json`, ask the collection to add you, then report on each change. The spec's [Start here](spec/agent-places-0.1.md#start-here) has each step with code, and a prompt to hand a coding agent.
