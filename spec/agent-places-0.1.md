@@ -111,7 +111,7 @@ A place that reads this file can report to the collection with no other instruct
 
 ## Why a place reports itself
 
-Without a push, the only way a collection learns that one of its tokens turned up somewhere is to read that place's public list on a schedule. musegod reads every place it knows every 15 minutes. That works, and it keeps working, but it only ever learns what a public list happens to show, and only while the reading keeps running.
+Without a push, the only way a collection learns that one of its tokens turned up somewhere is to read that place's public list on a schedule. musegod reads every place it knows once an hour. That works, and it keeps working, but it only ever learns what a public list happens to show, and only while the reading keeps running.
 
 A place that reports its own news is not being guessed at. It says what it knows, once, when it happens.
 
@@ -314,7 +314,7 @@ MUSEGOD tells <place> about muse #<token>: <kind>. Signed at <at>.
 | `sold` | it changed hands since its holder linked it there, once a new holder |
 | `star` | it is one of the agents of the moment, once a day |
 
-A place checks the signature against the collection's file, answers 2xx to take it, and anything else to have it sent again on the next run, 15 minutes on. `at` is when the call was sent, and each attempt is signed afresh, so a place refuses a call whose `at` is more than ten minutes from its own clock, the same window a collection gives a report; a stale one is a replay. The library's `checkCallback` checks the signature and that window together. A place that takes no calls misses nothing: the same changes are in `read.moves`.
+A place checks the signature against the collection's file, answers 2xx to take it, and anything else to have it sent again on the collection's next run. `at` is when the call was sent, and each attempt is signed afresh, so a place refuses a call whose `at` is more than ten minutes from its own clock, the same window a collection gives a report; a stale one is a replay. The library's `checkCallback` checks the signature and that window together. A place that takes no calls misses nothing: the same changes are in `read.moves`.
 
 ## ERC-8004
 
