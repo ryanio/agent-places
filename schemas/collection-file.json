@@ -103,6 +103,9 @@
 				"moves": {
 					"type": "string"
 				},
+				"recent": {
+					"type": "string"
+				},
 				"log": {
 					"type": "string"
 				},

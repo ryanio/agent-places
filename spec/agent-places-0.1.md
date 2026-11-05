@@ -101,7 +101,7 @@ A collection publishes everything a place needs in one file, at `/.well-known/ag
 | `collection` | its name, its CAIP-19 asset id, its supply, the word a line calls a token (`item`, here `muse`) and the collection (`word`, here `MUSEGOD`), and where its agents are registered |
 | `report` | where a place sends one report and a batch, the batch size, the rate, the dry run, the events, how lines are signed, how fresh `at` must be, and the line in both its forms |
 | `holder` | who may sign a holder's line, and those lines |
-| `read` | where the record is read: every token, one token, what changed since a cursor, every signed line it took, the happenings, how each place's reports went, and the registry (`places`) |
+| `read` | where the record is read: every token, one token, what changed since a cursor, what's new newest first, every signed line it took, the happenings, how each place's reports went, and the registry (`places`) |
 | `places` | each place the collection knows: its id, name and home, the pattern a token's own page there must match, and its keys, empty for a place that can't push yet |
 | `register` | where a place asks to be added: it sends its origin ([Getting a key](#getting-a-key)) |
 | `placeFile` | what a place publishes on its own site to be added |
@@ -326,6 +326,8 @@ Anyone can read where the tokens live, with no key: every token at once from `re
 
 What changed is `read.moves`, [https://musegod.org/api/v1/worlds/moves?since=0](https://musegod.org/api/v1/worlds/moves?since=0): every join, link, return and leave after `since`, oldest first, each with when it happened (`at`) and when the record logged it (`seen`). Pass the answer's `next` as `since` to read on, and `more` says there is more past it. Things logged the same second are never cut apart, so the cursor misses nothing, and an arrival the place dated long ago still turns up, because the cursor counts by when the record logged it. Beside the moves, `changedHands` lists each muse on the record that changed hands since, from the chain's own transfers and without who held it, so a place knows what the last holder linked there is the muse's past. It looks ten minutes back past `since`, since a transfer is indexed up to a minute after its block, so key each by its `tx`.
 
+What's new, newest first, is `read.recent`, [https://musegod.org/api/v1/worlds/recent?linked=true](https://musegod.org/api/v1/worlds/recent?linked=true), for an agent that polls every few hours rather than a place following its own tokens: the same log filtered by `place`, `kind` (joins and links by default), `linked` (only the spots a holder verified, as the record holds them now) and `since`, unix seconds or an ISO date, each with the token's page there now and its handle on an X or OpenSea page. Pass the answer's `nextCursor` as `cursor` until it is null, and send the last `ETag` as `If-None-Match` for a bodiless 304 when nothing changed.
+
 Every signed line the record took is `read.log`, [https://musegod.org/api/v1/worlds/log?since=0](https://musegod.org/api/v1/worlds/log?since=0), kept 90 days: the line exactly as signed, the signer and the signature, from places, holders and muses alike. Anyone can check any of them again with EIP-191 (or ERC-1271 for a contract wallet), which is what makes the record more than our word.
 
 ## Answers
@@ -466,7 +468,7 @@ Keep the crawl. A place can lose a report, a deployment can go down with its que
 
 Within 0.1 every change is additive: a new field, a new event, a new place, a new collection running its half. Nothing a place sends today stops working. A change to the meaning of a line or an event would be 0.2, named in the collection's file, with 0.1 still answered beside it.
 
-What 0.1 has grown so far, each without breaking a place that was already sending: the `active` and `did` events, each token's record, the CAIP-19 line, two keys a place while it rotates, a place's own file and its directory fields, the holder's opt-out, calls both ways, the agent file's `agent-places` service, the dry run, unchanged answers and each place's health read, the registry and its `register` endpoint, reports landing at once, the moves and happenings feeds and the log, a place's `unit` for its `week`, the page pattern's `token` group, and a callback's freshness window.
+What 0.1 has grown so far, each without breaking a place that was already sending: the `active` and `did` events, each token's record, the CAIP-19 line, two keys a place while it rotates, a place's own file and its directory fields, the holder's opt-out, calls both ways, the agent file's `agent-places` service, the dry run, unchanged answers and each place's health read, the registry and its `register` endpoint, reports landing at once, the moves and happenings feeds and the log, the newest-first feed, a place's `unit` for its `week`, the page pattern's `token` group, and a callback's freshness window.
 
 Proposed next, not live yet:
 
