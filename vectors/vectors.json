@@ -35,6 +35,11 @@
 			"signature": "0x310e14c57c1875a7d21de63d07c1a6bdb1ca39916f25e07dbfdff112f3728156114bff12bbc0e63348e12d3a4fd410c2300fcd87bc9d3c9f20e5b18d0cf4d96d1c"
 		},
 		{
+			"name": "didMedia",
+			"line": "agora reports muse #947 of MUSEGOD: did made \"Good Morning\" https://agora.example/g/k7 ref k7 media https://media.agora.example/g/k7/200.gif. Signed at 1791000000.",
+			"signature": "0x4c756df5a3a2cc2bd39236e518606799fa3638e9786802e278c39654748db884204d60692df2084eb6972cf284cafb8b7436ce226d0ba5410d4ed21df8a7e7461b"
+		},
+		{
 			"name": "asset",
 			"line": "agora reports eip155:4663/erc721:0x13Ea3072b7215d4C9c2Ec4f498A08c5825129836/947: linked https://agora.example/a/k41. Signed at 1791000000.",
 			"signature": "0xeb4535b0507d3552ae0206073b3aa6fc5b2d36b6c078a823f704ec7968de7a183a43a2c33a4ca3337d33e2d15b1a2051cbff256640a831aea44afe1e3786f0661b"

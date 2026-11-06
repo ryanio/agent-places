@@ -87,6 +87,13 @@
 			"pattern": "^[A-Za-z0-9_-]{1,64}$",
 			"description": "With did: the place's own id for it."
 		},
+		"media": {
+			"type": "string",
+			"format": "uri",
+			"pattern": "^https://",
+			"maxLength": 300,
+			"description": "With did, optional: the thing's picture, one https image URL on the place's own hosts."
+		},
 		"asset": {
 			"type": "string",
 			"pattern": "^eip155:\\d+/erc721:0x[0-9a-fA-F]{40}$",

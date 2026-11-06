@@ -53,6 +53,20 @@ test('every line is built and signed exactly as the vectors have it', () => {
 			at,
 			did: { what: 'posted', ref: 'p9' },
 		}),
+		didMedia: placeLine({
+			place: 'agora',
+			naming: MUSE,
+			token: 947,
+			event: 'did',
+			url: 'https://agora.example/g/k7',
+			at,
+			did: {
+				what: 'made',
+				title: 'Good Morning',
+				ref: 'k7',
+				media: 'https://media.agora.example/g/k7/200.gif',
+			},
+		}),
 		asset: placeLine({
 			place: 'agora',
 			naming: { asset: vectors.asset },

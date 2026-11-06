@@ -29,6 +29,8 @@ export type CallbackKind = (typeof CALLBACK_KINDS)[number]
 export const TITLE = /^[A-Za-z0-9][A-Za-z0-9 '.#&!,()-]{0,39}$/
 export const REF = /^[A-Za-z0-9_-]{1,64}$/
 export const SYMBOL = /^[A-Z][A-Z0-9]{1,9}$/
+// A happening's picture (`media`) is one https URL at most this long.
+export const MEDIA_MAX = 300
 export const PLACE_ID = /^[a-z][a-z0-9-]{1,23}$/
 export const ASSET = /^eip155:\d+\/erc721:0x[0-9a-fA-F]{40}$/
 // What a place's `week` counts, in its own words: 'hours', 'posts and replies'.
@@ -49,6 +51,8 @@ export type Did = {
 	title?: string
 	price?: { amount: number; symbol: string }
 	ref: string
+	// One https image URL on the place's own hosts: the thing's picture.
+	media?: string
 }
 
 // ---- Lines ----------------------------------------------------------------
@@ -71,7 +75,8 @@ export function placeLine(o: {
 			: o.event === 'did' && o.did
 				? `did ${o.did.what}${o.did.title ? ` "${o.did.title}"` : ''}${o.did.price ? ` for ${o.did.price.amount} ${o.did.price.symbol}` : ''}`
 				: o.event
-	const ref = o.event === 'did' && o.did ? ` ref ${o.did.ref}` : ''
+	const ref =
+		o.event === 'did' && o.did ? ` ref ${o.did.ref}${o.did.media ? ` media ${o.did.media}` : ''}` : ''
 	return `${o.place} reports ${tokenIn(o.naming, o.token)}: ${said} ${o.url}${ref}. Signed at ${o.at}.`
 }
 

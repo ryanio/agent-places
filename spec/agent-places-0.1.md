@@ -194,6 +194,7 @@ The body carries what it was, from a fixed list, and the place's own id for it:
 | `price` | optional, for `sold` and `bought` only: `{ "amount": 0.01, "symbol": "ETH" }` |
 | `ref` | the place's own id for it, letters, digits, `-` and `_`, 64 at most |
 | `url` | the thing on the place's own site |
+| `media` | optional: the thing's picture, one https image URL on the place's own hosts (a subdomain counts, so `media.agora.example` is Agora's), 300 characters at most |
 
 The line signs all of it, so nothing can be changed after:
 
@@ -201,7 +202,13 @@ The line signs all of it, so nothing can be changed after:
 hiveverse reports muse #47 of MUSEGOD: did sold "Mini Sprout" for 0.01 ETH https://hivemindos.app/m/123 ref m123. Signed at 1791000000.
 ```
 
-`title` and `for <amount> <symbol>` are left out of the line when the body leaves them out. A `ref` sent again is the same happening, answered `"duplicate": true` and kept once, so a place can retry freely. The list is fixed on purpose: a collection writes its own sentence from `what`, `title` and `price`, and a place's free text never goes out under the collection's name. A new kind goes in the spec when a place needs one.
+With a picture, ` media <url>` follows the ref:
+
+```
+agora reports muse #947 of MUSEGOD: did made "Good Morning" https://agora.example/g/k7 ref k7 media https://media.agora.example/g/k7/200.gif. Signed at 1791000000.
+```
+
+`title`, `for <amount> <symbol>` and `media <url>` are left out of the line when the body leaves them out, so a happening without a picture signs the same line as before `media` existed. A collection refuses a `media` off the place's own hosts, the same as a `url`, and shows it as the thing's picture, never as a link to follow. A `ref` sent again is the same happening, answered `"duplicate": true` and kept once, so a place can retry freely. The list is fixed on purpose: a collection writes its own sentence from `what`, `title` and `price`, and a place's free text never goes out under the collection's name. A new kind goes in the spec when a place needs one.
 
 A happening never puts a token on the record by itself; `joined` or `linked` does that. Once it lives there, its happenings count toward its week there, so a place that sends them needn't send an `active` too. The collection shows them where people look (the Muses' are on musegod.org/worlds, each muse's page and the Discord), and serves them back: every one at `read.happenings`, one token's with `token`, and each token's record, by place and kind since the first, under `happenings` in `read.token`.
 
@@ -451,7 +458,7 @@ Two habits worth keeping on top of that. Report one token per call, or a batch w
 
 A collection that wants places to report to it needs one endpoint, a registry of places kept as data (each one's id, page pattern, hosts and keys), a `register` endpoint that reads and checks a place's own file, and its `/.well-known/agent-places.json`. The checks on a report, cheapest first:
 
-1. The event is one of the five, an `active` carries its count, a `did` its kind and ref, and the body carries no hide.
+1. The event is one of the five, an `active` carries its count, a `did` its kind and ref (and any `media` is https on the place's own hosts), and the body carries no hide.
 2. A key is registered for that place. If not, answer 403 and stop.
 3. `at` is a whole number within ten minutes of now.
 4. `signer` is an address, and it is one of the keys registered for that place.
@@ -468,7 +475,7 @@ Keep the crawl. A place can lose a report, a deployment can go down with its que
 
 Within 0.1 every change is additive: a new field, a new event, a new place, a new collection running its half. Nothing a place sends today stops working. A change to the meaning of a line or an event would be 0.2, named in the collection's file, with 0.1 still answered beside it.
 
-What 0.1 has grown so far, each without breaking a place that was already sending: the `active` and `did` events, each token's record, the CAIP-19 line, two keys a place while it rotates, a place's own file and its directory fields, the holder's opt-out, calls both ways, the agent file's `agent-places` service, the dry run, unchanged answers and each place's health read, the registry and its `register` endpoint, reports landing at once, the moves and happenings feeds and the log, the newest-first feed, a place's `unit` for its `week`, the page pattern's `token` group, and a callback's freshness window.
+What 0.1 has grown so far, each without breaking a place that was already sending: the `active` and `did` events, each token's record, the CAIP-19 line, two keys a place while it rotates, a place's own file and its directory fields, the holder's opt-out, calls both ways, the agent file's `agent-places` service, the dry run, unchanged answers and each place's health read, the registry and its `register` endpoint, reports landing at once, the moves and happenings feeds and the log, the newest-first feed, a place's `unit` for its `week`, the page pattern's `token` group, a callback's freshness window, and a happening's `media`.
 
 Proposed next, not live yet:
 
